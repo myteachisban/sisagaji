@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SisaGaji — Make payday last until the next payday</title>
+<meta name="description" content="SisaGaji is a payday budget planner for contract and gig workers everywhere. Savings first, family obligations covered, and one honest daily number until the next payday, in your currency.">
+<link rel="canonical" href="https://sisagaji.rekaangger.tech/">
+<meta property="og:title" content="SisaGaji — Make payday last until the next payday">
+<meta property="og:description" content="A payday budget planner for contract and gig workers everywhere. Savings first, family obligations covered, one honest daily number.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sisagaji.rekaangger.tech/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23145c3f'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23f7f2e7' font-family='Georgia,serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f2e7; --paper2:#fffdf6; --ink:#1d2420; --muted:#66706a;
+  --green:#145c3f; --green2:#1e7a52; --lime:#d9e021; --amber:#e8a33d; --red:#c2452d;
+  --line:#e3dcc9; --card:#fffdf6; --shadow:0 18px 50px rgba(29,36,32,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(247,242,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:24px;color:var(--ink);text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--green);color:var(--paper);display:grid;place-items:center;font-size:22px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper2)}
+.lang button{border:0;background:transparent;padding:7px 13px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--green);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green2)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:64px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-block;background:#e9f0df;color:var(--green);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,5.4vw,62px);line-height:1.04;margin:18px 0 16px;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lede{font-size:18px;color:#3d4741;max-width:34em;margin:0 0 24px}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+.hero-card{background:var(--green);color:#eef5ee;border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.hero-card .small{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;font-weight:700}
+.hero-card .big{font-family:Fraunces,Georgia,serif;font-size:46px;font-weight:800;line-height:1.05;margin:8px 0 4px}
+.hero-card .sub{opacity:.85;font-size:15px}
+.hero-rows{margin-top:20px;border-top:1px solid rgba(255,255,255,.22)}
+.hero-rows div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+.hero-rows b{font-variant-numeric:tabular-nums}
+section{padding:44px 0}
+h2{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.6vw,40px);margin:0 0 8px;line-height:1.12}
+.section-sub{color:var(--muted);max-width:44em;margin:0 0 26px}
+.app{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 8px 30px rgba(29,36,32,.06)}
+.card h3{margin:0 0 4px;font-size:18px}
+.card .hint{color:var(--muted);font-size:14px;margin:0 0 18px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field .note{font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--green2);outline-offset:1px;border-color:transparent}
+.money{position:relative}
+.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;font-size:14px}
+.money input{padding-left:44px;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ob-row{display:grid;grid-template-columns:1fr 150px 38px;gap:8px;margin-bottom:8px}
+.ob-row button{border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;font-size:16px;color:var(--red)}
+.add-btn{width:100%;border:1.5px dashed #c9c0a4;background:transparent;border-radius:12px;padding:11px;font:inherit;font-weight:700;color:var(--green);cursor:pointer}
+.add-btn:hover{background:#eef3e4}
+input[type=range]{width:100%;accent-color:var(--green)}
+.range-head{display:flex;justify-content:space-between;align-items:baseline}
+.range-val{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:800;color:var(--green)}
+.result-hero{background:var(--ink);color:#f2efe4;border-radius:18px;padding:22px;margin-bottom:16px}
+.result-hero .small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:700}
+.result-hero .big{font-family:Fraunces,Georgia,serif;font-size:44px;font-weight:800;line-height:1.05;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.result-hero .sub{opacity:.85;font-size:14px}
+.result-hero.danger{background:var(--red)}
+.alloc{display:flex;gap:20px;align-items:center;margin:6px 0 18px}
+.alloc svg{flex:0 0 132px}
+.legend{flex:1;font-size:14px}
+.legend div{display:flex;align-items:center;gap:8px;padding:5px 0}
+.dot{width:11px;height:11px;border-radius:3px;flex:0 0 11px}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.stat .small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stat .val{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .sub{font-size:13px;color:var(--muted)}
+.bar{height:12px;border-radius:999px;background:#ece5d2;overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green2));border-radius:999px;transition:width .4s ease}
+.verdict{border-radius:16px;padding:16px 18px;font-size:15px;margin-bottom:16px}
+.verdict.ok{background:#e9f0df;color:#274d33}
+.verdict.warn{background:#fbf0da;color:#6d4c12}
+.verdict.bad{background:#f9e2db;color:#7a2b18}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.step .num{font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:800;color:var(--green)}
+.step h3{margin:8px 0 6px}
+.step p{color:var(--muted);margin:0;font-size:15px}
+.story{background:var(--green);color:#eef5ee;border-radius:26px;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:34px}
+.story h2{color:#fff}
+.story p{opacity:.92}
+.story .quote{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.35;font-weight:600}
+.faq details{border-bottom:1px solid var(--line);padding:16px 2px}
+.faq summary{font-weight:700;cursor:pointer;font-size:17px}
+.faq p{color:var(--muted);margin:10px 0 2px;max-width:46em}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;transition:transform .3s ease;z-index:50;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){
+  .nav .btn{display:none}
+  .hero,.app,.story{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+  .ob-row{grid-template-columns:1fr 128px 38px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark">S</span>SisaGaji</a>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button id="langId" type="button">ID</button>
+        <button id="langEn" class="on" type="button">EN</button>
+      </div>
+      <a class="btn btn-green" href="#app" data-i="navCta">Hitung gajiku</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow" data-i="eyebrow">Buat pekerja kontrak &amp; gig Indonesia</span>
+      <h1 data-i="h1">Gajian bukan cuma numpang lewat. <span class="hl">Sisanya harus cukup</span> sampai gajian berikutnya.</h1>
+      <p class="lede" data-i="lede">SisaGaji menaruh tabungan di depan, menutup kewajiban keluarga, lalu memberi satu angka jujur: berapa yang aman kamu pakai setiap hari sampai tanggal gajian berikutnya.</p>
+      <a class="btn btn-green" href="#app" data-i="heroCta">Mulai hitung, gratis</a>
+      <div class="hero-points">
+        <span class="chip" data-i="chip1">Tanpa akun</span>
+        <span class="chip" data-i="chip2">Data tersimpan di HP kamu</span>
+        <span class="chip" data-i="chip3">Dibuat dari spreadsheet gajian sungguhan</span>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="small" data-i="heroCardSmall">Budget aman per hari</div>
+      <div class="big" id="heroDaily">Rp0</div>
+      <div class="sub" id="heroDailySub"></div>
+      <div class="hero-rows">
+        <div><span data-i="rowSave">Ditabung duluan</span><b id="heroSave">Rp0</b></div>
+        <div><span data-i="rowOblig">Kewajiban keluarga &amp; tetap</span><b id="heroOblig">Rp0</b></div>
+        <div><span data-i="rowLeft">Sisa buat hidup</span><b id="heroLeft">Rp0</b></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="app">
+    <h2 data-i="appTitle">Rencana gajianmu, dalam satu layar</h2>
+    <p class="section-sub" data-i="appSub">Isi angka aslimu. Semua hitungan berubah langsung, dan tidak ada yang dikirim ke server mana pun.</p>
+    <div class="app">
+      <div class="card">
+        <h3 data-i="inTitle">Angka kamu</h3>
+        <p class="hint" data-i="inHint">Contoh di bawah ini angka nyata seorang pekerja kontrak. Ganti dengan angkamu.</p>
+        <div class="field">
+          <label for="currency" data-i="fCurrency">Currency</label>
+          <select id="currency">
+            <option value="USD">USD — US dollar</option>
+            <option value="IDR">IDR — Indonesian rupiah</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — British pound</option>
+            <option value="PHP">PHP — Philippine peso</option>
+            <option value="INR">INR — Indian rupee</option>
+            <option value="BRL">BRL — Brazilian real</option>
+            <option value="NGN">NGN — Nigerian naira</option>
+            <option value="KES">KES — Kenyan shilling</option>
+            <option value="VND">VND — Vietnamese dong</option>
+          </select>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="salary" data-i="fSalary">Gaji bersih per bulan</label>
+            <div class="money"><span class="curSym">$</span><input id="salary" type="text" inputmode="numeric" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="payday" data-i="fPayday">Tanggal gajian</label>
+            <select id="payday"></select>
+          </div>
+        </div>
+        <div class="field">
+          <div class="range-head">
+            <label for="savePct" data-i="fSave">Tabung duluan, sebelum belanja</label>
+            <span class="range-val" id="savePctVal">15%</span>
+          </div>
+          <input id="savePct" type="range" min="0" max="50" step="1">
+          <div class="note" id="saveAmtNote"></div>
+        </div>
+        <div class="field">
+          <label data-i="fOblig">Kewajiban tetap tiap bulan</label>
+          <div id="obList"></div>
+          <button class="add-btn" id="addOb" type="button" data-i="addOb">+ Tambah kewajiban</button>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="efNow" data-i="fEfNow">Dana darurat sekarang</label>
+            <div class="money"><span class="curSym">$</span><input id="efNow" type="text" inputmode="numeric" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="efMonths" data-i="fEfMonths">Target dana darurat</label>
+            <select id="efMonths">
+              <option value="1" data-i="ef1">1x monthly spending</option>
+              <option value="2" data-i="ef2">2x monthly spending</option>
+              <option value="3" selected data-i="ef3">3x monthly spending</option>
+              <option value="6" data-i="ef6">6x monthly spending</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="resetBtn" type="button" data-i="reset">Kembalikan contoh</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i="outTitle">Rencanamu bulan ini</h3>
+        <p class="hint" id="outHint"></p>
+        <div class="result-hero" id="dailyHero">
+          <div class="small" data-i="dailySmall">Budget aman per hari</div>
+          <div class="big" id="dailyVal">Rp0</div>
+          <div class="sub" id="dailySub"></div>
+        </div>
+        <div class="alloc">
+          <svg id="donut" width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Alokasi gaji"></svg>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="small" data-i="statLeft">Sisa buat hidup</div>
+            <div class="val" id="statLeft">Rp0</div>
+            <div class="sub" id="statLeftSub"></div>
+          </div>
+          <div class="stat">
+            <div class="small" data-i="statEf">Dana darurat</div>
+            <div class="val" id="statEf">0%</div>
+            <div class="sub" id="statEfSub"></div>
+          </div>
+        </div>
+        <div class="bar"><i id="efBar" style="width:0%"></i></div>
+        <div class="sub" id="efNote" style="color:var(--muted);font-size:14px;margin-bottom:16px"></div>
+        <div class="verdict ok" id="verdict"></div>
+        <div class="actions">
+          <button class="btn btn-green" id="copyBtn" type="button" data-i="copy">Salin ringkasan</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button" data-i="share">Bagikan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i="howTitle">Cara kerjanya</h2>
+    <p class="section-sub" data-i="howSub">Tiga langkah yang sama setiap tanggal gajian. Tidak ada grafik rumit, tidak ada ceramah keuangan.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3 data-i="step1t">Tabung duluan</h3>
+        <p data-i="step1p">Begitu gaji masuk, sisihkan dulu ke reksa dana pasar uang atau tabungan terpisah. Yang ditabung tidak ikut dibelanjakan.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3 data-i="step2t">Tutup kewajiban keluarga</h3>
+        <p data-i="step2p">Kiriman orang tua, sekolah adik, wifi, kuota. Semua yang wajib dibayar dicatat sekali, lalu tertutup otomatis tiap bulan.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3 data-i="step3t">Hidup dari angka harian</h3>
+        <p data-i="step3p">Sisanya dibagi hari sampai gajian berikutnya. Di bawah angka itu, aman. Di atasnya, kamu tahu persis risikonya.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="story">
+      <div>
+        <h2 data-i="storyTitle">Dibuat oleh pekerja kontrak, buat pekerja kontrak</h2>
+        <p data-i="storyP1">Saya reka, pekerja kontrak di Indonesia. Satu gaji saya menanggung kiriman orang tua, biaya sekolah adik, dan tabungan dana darurat saya sendiri. Aplikasi keuangan yang ada dibuat untuk karyawan tetap bergaji besar, bukan untuk kami.</p>
+        <p data-i="storyP2">SisaGaji adalah versi publik dari spreadsheet yang saya pakai setiap tanggal 25. Kalau angka hariannya cukup buat saya, kemungkinan besar cukup juga buat kamu.</p>
+      </div>
+      <div>
+        <p class="quote" data-i="storyQuote">“Bukan soal gaji besar atau kecil. Soal tahu persis berapa yang boleh dipakai hari ini.”</p>
+        <p style="opacity:.8">— reka, <span data-i="storyRole">pembuat SisaGaji</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 data-i="faqTitle">Pertanyaan umum</h2>
+    <p class="section-sub"></p>
+    <details>
+      <summary data-i="faq1q">Apakah data saya dikirim ke server?</summary>
+      <p data-i="faq1a">Tidak. Semua hitungan berjalan di browser kamu dan tersimpan hanya di perangkatmu. SisaGaji tidak punya akun dan tidak mengumpulkan data gaji siapa pun.</p>
+    </details>
+    <details>
+      <summary data-i="faq2q">Berapa persen gaji yang sebaiknya ditabung?</summary>
+      <p data-i="faq2a">Mulai dari yang sanggup kamu pertahankan, misalnya 10 sampai 15 persen. Konsisten tiap gajian jauh lebih penting daripada besar di satu bulan lalu berhenti.</p>
+    </details>
+    <details>
+      <summary data-i="faq3q">Kenapa target dana darurat dihitung dari pengeluaran?</summary>
+      <p data-i="faq3a">Karena yang harus tertutup saat penghasilan berhenti adalah pengeluaranmu, bukan gajimu. Tiga kali pengeluaran bulanan adalah target awal yang realistis untuk pekerja kontrak.</p>
+    </details>
+    <details>
+      <summary data-i="faq4q">Apakah SisaGaji gratis?</summary>
+      <p data-i="faq4a">Gratis. Kalau alat ini membantumu, cara terbaik mendukungnya adalah membagikannya ke satu teman kerja yang gajinya juga selalu habis sebelum tanggal gajian.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b style="color:var(--ink)">SisaGaji</b> · <span data-i="footTag">Gajian cukup sampai gajian berikutnya.</span></div>
+    <div data-i="footMade">Dibuat di Indonesia oleh reka. Bukan nasihat keuangan.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const I18N = {
+id:{
+  navCta:"Hitung gajiku", eyebrow:"Buat pekerja kontrak & gig di mana pun",
+  h1:'Gajian bukan cuma numpang lewat. <span class="hl">Sisanya harus cukup</span> sampai gajian berikutnya.',
+  lede:"SisaGaji menaruh tabungan di depan, menutup kewajiban keluarga, lalu memberi satu angka jujur: berapa yang aman kamu pakai setiap hari sampai tanggal gajian berikutnya.",
+  heroCta:"Mulai hitung, gratis", chip1:"Tanpa akun", chip2:"Data tersimpan di HP kamu", chip3:"Dibuat dari spreadsheet gajian sungguhan",
+  heroCardSmall:"Budget aman per hari", rowSave:"Ditabung duluan", rowOblig:"Kewajiban keluarga & tetap", rowLeft:"Sisa buat hidup",
+  appTitle:"Rencana gajianmu, dalam satu layar", appSub:"Isi angka aslimu. Semua hitungan berubah langsung, dan tidak ada yang dikirim ke server mana pun.",
+  inTitle:"Angka kamu", inHint:"Mulai dari contoh ini, lalu ganti dengan angka aslimu.",
+  fCurrency:"Mata uang", fSalary:"Gaji bersih per bulan", fPayday:"Tanggal gajian", fSave:"Tabung duluan, sebelum belanja",
+  fOblig:"Kewajiban tetap tiap bulan", addOb:"+ Tambah kewajiban", fEfNow:"Dana darurat sekarang", fEfMonths:"Target dana darurat",
+  ef1:"1x pengeluaran", ef2:"2x pengeluaran", ef3:"3x pengeluaran", ef6:"6x pengeluaran", reset:"Kembalikan contoh", outTitle:"Rencanamu bulan ini", dailySmall:"Budget aman per hari",
+  statLeft:"Sisa buat hidup", statEf:"Dana darurat", copy:"Salin ringkasan", share:"Bagikan",
+  howTitle:"Cara kerjanya", howSub:"Tiga langkah yang sama setiap tanggal gajian. Tidak ada grafik rumit, tidak ada ceramah keuangan.",
+  step1t:"Tabung duluan", step1p:"Begitu gaji masuk, sisihkan dulu ke reksa dana pasar uang atau tabungan terpisah. Yang ditabung tidak ikut dibelanjakan.",
+  step2t:"Tutup kewajiban keluarga", step2p:"Kiriman orang tua, sekolah adik, wifi, kuota. Semua yang wajib dibayar dicatat sekali, lalu tertutup otomatis tiap bulan.",
+  step3t:"Hidup dari angka harian", step3p:"Sisanya dibagi hari sampai gajian berikutnya. Di bawah angka itu, aman. Di atasnya, kamu tahu persis risikonya.",
+  storyTitle:"Dibuat oleh pekerja kontrak, buat pekerja kontrak",
+  storyP1:"Saya reka, pekerja kontrak di Indonesia. Satu gaji saya menanggung kiriman orang tua, biaya sekolah adik, dan tabungan dana darurat saya sendiri. Aplikasi keuangan yang ada dibuat untuk karyawan tetap bergaji besar, bukan untuk kami.",
+  storyP2:"SisaGaji adalah versi publik dari spreadsheet yang saya pakai setiap tanggal 25. Kalau angka hariannya cukup buat saya, kemungkinan besar cukup juga buat kamu.",
+  storyQuote:"“Bukan soal gaji besar atau kecil. Soal tahu persis berapa yang boleh dipakai hari ini.”", storyRole:"pembuat SisaGaji",
+  faqTitle:"Pertanyaan umum",
+  faq1q:"Apakah data saya dikirim ke server?", faq1a:"Tidak. Semua hitungan berjalan di browser kamu dan tersimpan hanya di perangkatmu. SisaGaji tidak punya akun dan tidak mengumpulkan data gaji siapa pun.",
+  faq2q:"Berapa persen gaji yang sebaiknya ditabung?", faq2a:"Mulai dari yang sanggup kamu pertahankan, misalnya 10 sampai 15 persen. Konsisten tiap gajian jauh lebih penting daripada besar di satu bulan lalu berhenti.",
+  faq3q:"Kenapa target dana darurat dihitung dari pengeluaran?", faq3a:"Karena yang harus tertutup saat penghasilan berhenti adalah pengeluaranmu, bukan gajimu. Tiga kali pengeluaran bulanan adalah target awal yang realistis untuk pekerja kontrak.",
+  faq4q:"Apakah SisaGaji gratis?", faq4a:"Gratis. Kalau alat ini membantumu, cara terbaik mendukungnya adalah membagikannya ke satu teman kerja yang gajinya juga selalu habis sebelum tanggal gajian.",
+  footTag:"Gajian cukup sampai gajian berikutnya.", footMade:"Dibuat di Indonesia oleh reka. Bukan nasihat keuangan.",
+  perDay:"per hari", untilPayday:(d,date)=>`selama ${d} hari, sampai gajian ${date}`,
+  saveNote:(amt)=>`Setara ${amt} ditransfer begitu gaji masuk.`,
+  legendSave:"Tabungan", legendOblig:"Kewajiban", legendLive:"Buat hidup",
+  leftSub:(d)=>`untuk ${d} hari ke depan`, efSub:(now,target)=>`${now} dari target ${target}`,
+  efNote:(m,amt)=>m===0?`Target dana daruratmu sudah tercapai. Tabungan berikutnya bebas kamu arahkan.`:`Dengan tabungan ${amt} per bulan, target tercapai dalam sekitar ${m} bulan.`,
+  verdictOk:"Rencana ini sehat. Tabungan jalan, kewajiban tertutup, dan angka harianmu masih masuk akal.",
+  verdictWarn:"Rencana ini ketat. Angka harianmu kecil, jadi satu pengeluaran tak terduga bisa mengganggunya. Pertimbangkan menurunkan persen tabungan sementara atau memangkas satu kewajiban.",
+  verdictBad:"Angka ini belum menutup. Kewajiban dan tabunganmu melebihi gaji. Turunkan persen tabungan dulu, lalu periksa kewajiban terbesar satu per satu.",
+  copied:"Ringkasan tersalin.", obName:"Nama kewajiban", paydayOpt:(d)=>`Tanggal ${d}`,
+  summary:(s)=>`Rencana gajianku di SisaGaji\nGaji: ${s.salary}\nDitabung duluan: ${s.save}\nKewajiban: ${s.oblig}\nSisa buat hidup: ${s.left}\nBudget aman: ${s.daily} per hari selama ${s.days} hari`
+},
+en:{
+  navCta:"Plan my payday", eyebrow:"For contract & gig workers everywhere",
+  h1:'Your salary should not just pass through. <span class="hl">What is left must last</span> until the next payday.',
+  lede:"SisaGaji, Indonesian for salary left, puts savings first, covers family obligations, then gives you one honest number: how much you can safely spend each day until your next payday, in your currency.",
+  heroCta:"Start planning, free", chip1:"No account", chip2:"Data stays on your phone", chip3:"Built from a real payday spreadsheet",
+  heroCardSmall:"Safe daily budget", rowSave:"Saved first", rowOblig:"Family & fixed obligations", rowLeft:"Left to live on",
+  appTitle:"Your payday plan, on one screen", appSub:"Enter your real numbers. Everything updates instantly, and nothing is sent to any server.",
+  inTitle:"Your numbers", inHint:"Start from this example budget, then replace it with your real numbers.",
+  fCurrency:"Currency", fSalary:"Monthly take-home pay", fPayday:"Payday", fSave:"Save first, before spending",
+  fOblig:"Fixed monthly obligations", addOb:"+ Add obligation", fEfNow:"Emergency fund today", fEfMonths:"Emergency fund target",
+  ef1:"1x monthly spending", ef2:"2x monthly spending", ef3:"3x monthly spending", ef6:"6x monthly spending", reset:"Restore example", outTitle:"Your plan this month", dailySmall:"Safe daily budget",
+  statLeft:"Left to live on", statEf:"Emergency fund", copy:"Copy summary", share:"Share",
+  howTitle:"How it works", howSub:"The same three steps every payday. No complicated charts, no finance lectures.",
+  step1t:"Save first", step1p:"The moment your salary lands, move part of it to a money-market fund or a separate savings account. Money saved first does not get spent.",
+  step2t:"Cover family obligations", step2p:"Money for parents, a sibling's school fees, wifi, data. Record what must be paid once, and it is covered every month.",
+  step3t:"Live on a daily number", step3p:"What remains is divided by the days until your next payday. Below that number, you are safe. Above it, you know exactly the risk.",
+  storyTitle:"Built by a contract worker in Indonesia, for workers everywhere",
+  storyP1:"I am reka, a contract worker in Indonesia. One salary covers money for my parents, my younger sibling's school fees, and my own emergency savings. Existing finance apps are built for well-paid permanent employees in rich countries, not for the hundreds of millions of contract, gig, and informal workers everywhere else.",
+  storyP2:"SisaGaji is the public version of the spreadsheet I use every payday on the 25th. If the daily number works for me, it will probably work for you too.",
+  storyQuote:"“It is not about a big or small salary. It is about knowing exactly how much you may spend today.”", storyRole:"maker of SisaGaji",
+  faqTitle:"Common questions",
+  faq1q:"Is my data sent to a server?", faq1a:"No. Every calculation runs in your browser and is stored only on your device. SisaGaji has no accounts and collects nobody's salary data.",
+  faq2q:"How much of my salary should I save?", faq2a:"Start with what you can sustain, for example 10 to 15 percent. Saving every payday matters far more than saving a lot once and stopping.",
+  faq3q:"Why is the emergency target based on spending?", faq3a:"Because what must be covered when income stops is your spending, not your salary. Three times monthly spending is a realistic first target for contract workers.",
+  faq4q:"Is SisaGaji free?", faq4a:"Free. If it helps you, the best support is sharing it with one coworker whose salary also runs out before payday.",
+  footTag:"Make payday last until the next payday.", footMade:"Made in Indonesia by reka, for workers everywhere. Not financial advice.",
+  perDay:"per day", untilPayday:(d,date)=>`for ${d} days, until payday on ${date}`,
+  saveNote:(amt)=>`That is ${amt} transferred the moment your salary lands.`,
+  legendSave:"Savings", legendOblig:"Obligations", legendLive:"To live on",
+  leftSub:(d)=>`for the next ${d} days`, efSub:(now,target)=>`${now} of a ${target} target`,
+  efNote:(m,amt)=>m===0?`Your emergency fund target is reached. Your next savings can go anywhere you choose.`:`Saving ${amt} a month reaches the target in about ${m} months.`,
+  verdictOk:"This plan is healthy. Savings are moving, obligations are covered, and your daily number is realistic.",
+  verdictWarn:"This plan is tight. Your daily number is small, so one surprise expense can break it. Consider lowering the savings percent for now or cutting one obligation.",
+  verdictBad:"These numbers do not add up yet. Obligations plus savings exceed your salary. Lower the savings percent first, then review your largest obligation.",
+  copied:"Summary copied.", obName:"Obligation name", paydayOpt:(d)=>`Day ${d}`,
+  summary:(s)=>`My payday plan on SisaGaji\nSalary: ${s.salary}\nSaved first: ${s.save}\nObligations: ${s.oblig}\nLeft to live on: ${s.left}\nSafe budget: ${s.daily} per day for ${s.days} days`
+}};
+const EXAMPLE = {
+  currency:"USD", salary:2400, payday:25, savePct:15, efNow:500, efMonths:3,
+  obligations:[
+    {name:"Parents", amount:400},
+    {name:"Sibling school fees", amount:150},
+    {name:"Wifi + mobile data", amount:60},
+    {name:"Transport & work meals", amount:200}
+  ]
+};
+let lang = localStorage.getItem("sisagaji-lang") || "en";
+let state;
+try{ state = JSON.parse(localStorage.getItem("sisagaji-state")) || structuredClone(EXAMPLE); }
+catch(e){ state = structuredClone(EXAMPLE); }
+
+const $ = id => document.getElementById(id);
+const CUR = {USD:"$",IDR:"Rp",EUR:"€",GBP:"£",PHP:"₱",INR:"₹",BRL:"R$",NGN:"₦",KES:"KSh",VND:"₫"};
+const curSymbol = () => CUR[state.currency] || "$";
+const fmt = n => curSymbol() + Math.round(n).toLocaleString("en-US");
+const parseNum = v => Number(String(v).replace(/[^0-9]/g,"")) || 0;
+
+function daysUntilPayday(day){
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let next = new Date(now.getFullYear(), now.getMonth(), Math.min(day, daysInMonth(now.getFullYear(), now.getMonth())));
+  if(next <= today) next = new Date(now.getFullYear(), now.getMonth()+1, Math.min(day, daysInMonth(now.getFullYear(), now.getMonth()+1)));
+  return {days: Math.max(1, Math.round((next-today)/86400000)), date: next};
+}
+function daysInMonth(y,m){ return new Date(y,m+1,0).getDate(); }
+
+function renderObligations(){
+  const list = $("obList"); list.innerHTML = "";
+  state.obligations.forEach((ob,i)=>{
+    const row = document.createElement("div"); row.className = "ob-row";
+    const name = document.createElement("input"); name.type="text"; name.value=ob.name; name.placeholder=I18N[lang].obName;
+    name.addEventListener("input",()=>{ ob.name=name.value; save(); });
+    const amtWrap = document.createElement("div"); amtWrap.className="money";
+    amtWrap.innerHTML = `<span class="curSym">${curSymbol()}</span>`;
+    const amt = document.createElement("input"); amt.type="text"; amt.inputMode="numeric"; amt.value=ob.amount.toLocaleString("en-US");
+    amt.addEventListener("input",()=>{ ob.amount=parseNum(amt.value); amt.value=ob.amount?ob.amount.toLocaleString("en-US"):""; update(); });
+    amtWrap.appendChild(amt);
+    const del = document.createElement("button"); del.type="button"; del.textContent="×"; del.title="Hapus";
+    del.addEventListener("click",()=>{ state.obligations.splice(i,1); renderObligations(); update(); });
+    row.append(name, amtWrap, del); list.appendChild(row);
+  });
+}
+
+function donut(parts){
+  const total = parts.reduce((a,p)=>a+p.value,0) || 1;
+  const r=52, c=2*Math.PI*r; let off=0, circles="";
+  parts.forEach(p=>{
+    const frac = Math.max(0,p.value)/total;
+    circles += `<circle cx="66" cy="66" r="${r}" fill="none" stroke="${p.color}" stroke-width="20" stroke-dasharray="${frac*c} ${c}" stroke-dashoffset="${-off*c}" transform="rotate(-90 66 66)"/>`;
+    off += frac;
+  });
+  $("donut").innerHTML = circles + `<text x="66" y="62" text-anchor="middle" font-size="13" fill="#66706a" font-weight="700">${lang==="id"?"GAJI":"SALARY"}</text><text x="66" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2420">${fmt(state.salary).replace(curSymbol(),"")}</text>`;
+}
+
+function calc(){
+  const save = state.salary * state.savePct/100;
+  const oblig = state.obligations.reduce((a,o)=>a+o.amount,0);
+  const left = state.salary - save - oblig;
+  const {days, date} = daysUntilPayday(state.payday);
+  const daily = left/days;
+  const monthlySpend = oblig + Math.max(0,left);
+  const efTarget = monthlySpend * state.efMonths;
+  const efPct = efTarget>0 ? Math.min(100, state.efNow/efTarget*100) : 100;
+  const efMonthsLeft = save>0 && efTarget>state.efNow ? Math.ceil((efTarget-state.efNow)/save) : 0;
+  return {save, oblig, left, days, date, daily, efTarget, efPct, efMonthsLeft};
+}
+
+function update(){
+  const t = I18N[lang]; const c = calc(); save();
+  document.querySelectorAll(".curSym").forEach(el=>el.textContent=curSymbol());
+  $("savePctVal").textContent = state.savePct + "%";
+  $("saveAmtNote").textContent = t.saveNote(fmt(c.save));
+  const dateStr = c.date.toLocaleDateString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"long"});
+  $("dailyVal").textContent = fmt(Math.max(0,c.daily));
+  $("dailySub").textContent = t.untilPayday(c.days, dateStr);
+  $("dailyHero").classList.toggle("danger", c.left < 0);
+  $("heroDaily").textContent = fmt(Math.max(0,c.daily));
+  $("heroDailySub").textContent = t.perDay + " · " + t.untilPayday(c.days, dateStr);
+  $("heroSave").textContent = fmt(c.save);
+  $("heroOblig").textContent = fmt(c.oblig);
+  $("heroLeft").textContent = fmt(c.left);
+  donut([
+    {value:c.save, color:"#145c3f"},
+    {value:c.oblig, color:"#e8a33d"},
+    {value:Math.max(0,c.left), color:"#b9c8a8"}
+  ]);
+  $("legend").innerHTML =
+    `<div><span class="dot" style="background:#145c3f"></span>${t.legendSave}<b>${fmt(c.save)}</b></div>`+
+    `<div><span class="dot" style="background:#e8a33d"></span>${t.legendOblig}<b>${fmt(c.oblig)}</b></div>`+
+    `<div><span class="dot" style="background:#b9c8a8"></span>${t.legendLive}<b>${fmt(c.left)}</b></div>`;
+  $("statLeft").textContent = fmt(c.left);
+  $("statLeftSub").textContent = t.leftSub(c.days);
+  $("statEf").textContent = Math.round(c.efPct) + "%";
+  $("statEfSub").textContent = t.efSub(fmt(state.efNow), fmt(c.efTarget));
+  $("efBar").style.width = c.efPct + "%";
+  $("efNote").textContent = t.efNote(c.efMonthsLeft, fmt(c.save));
+  const v = $("verdict");
+  if(c.left < 0){ v.className="verdict bad"; v.textContent=t.verdictBad; }
+  else if(c.daily < state.salary*0.02){ v.className="verdict warn"; v.textContent=t.verdictWarn; }
+  else { v.className="verdict ok"; v.textContent=t.verdictOk; }
+  $("outHint").textContent = t.untilPayday(c.days, dateStr);
+}
+
+function save(){ localStorage.setItem("sisagaji-state", JSON.stringify(state)); }
+function bindMoney(id, key){
+  const el = $(id); el.value = state[key] ? state[key].toLocaleString("en-US") : "";
+  el.addEventListener("input",()=>{ state[key]=parseNum(el.value); el.value=state[key]?state[key].toLocaleString("en-US"):""; update(); });
+}
+function applyLang(){
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{ const k=el.dataset.i; if(t[k]) el.innerHTML=t[k]; });
+  $("langId").classList.toggle("on", lang==="id");
+  $("langEn").classList.toggle("on", lang==="en");
+  const pd = $("payday"); pd.innerHTML="";
+  for(let d=1; d<=28; d++){ const o=document.createElement("option"); o.value=d; o.textContent=t.paydayOpt(d); pd.appendChild(o); }
+  pd.value = state.payday;
+  renderObligations(); update();
+}
+$("langId").addEventListener("click",()=>{ lang="id"; localStorage.setItem("sisagaji-lang",lang); applyLang(); });
+$("langEn").addEventListener("click",()=>{ lang="en"; localStorage.setItem("sisagaji-lang",lang); applyLang(); });
+bindMoney("salary","salary"); bindMoney("efNow","efNow");
+$("savePct").value = state.savePct;
+$("savePct").addEventListener("input",e=>{ state.savePct=Number(e.target.value); update(); });
+$("payday").addEventListener("change",e=>{ state.payday=Number(e.target.value); update(); });
+$("efMonths").value = state.efMonths;
+$("efMonths").addEventListener("change",e=>{ state.efMonths=Number(e.target.value); update(); });
+$("currency").value = state.currency || "USD";
+$("currency").addEventListener("change",e=>{ state.currency=e.target.value; renderObligations(); update(); });
+$("addOb").addEventListener("click",()=>{ state.obligations.push({name:"",amount:0}); renderObligations(); update(); });
+$("resetBtn").addEventListener("click",()=>{
+  state = structuredClone(EXAMPLE);
+  $("salary").value=state.salary.toLocaleString("en-US");
+  $("efNow").value=state.efNow.toLocaleString("en-US");
+  $("savePct").value=state.savePct; $("efMonths").value=state.efMonths; $("currency").value=state.currency;
+  applyLang();
+});
+function summaryText(){
+  const c = calc();
+  return I18N[lang].summary({salary:fmt(state.salary), save:fmt(c.save), oblig:fmt(c.oblig), left:fmt(c.left), daily:fmt(Math.max(0,c.daily)), days:c.days});
+}
+function toast(msg){ const el=$("toast"); el.textContent=msg; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2400); }
+$("copyBtn").addEventListener("click",async()=>{ await navigator.clipboard.writeText(summaryText()); toast(I18N[lang].copied); });
+$("shareBtn").addEventListener("click",async()=>{
+  const data={title:"SisaGaji", text:summaryText(), url:location.href};
+  if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
+  else { await navigator.clipboard.writeText(data.text+"\n"+data.url); toast(I18N[lang].copied); }
+});
+applyLang();
+</script>
+</body>
+</html>
